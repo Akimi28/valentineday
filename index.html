@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Leely 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Pacifico&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.emoji.min.js"></script>
+
+<style>
+body{
+    font-family:'Poppins',sans-serif;
+    margin:0;
+    overflow-x:hidden;
+    background:url('us.jpg') center center/cover no-repeat fixed;
+}
+
+/* LOCK SCREEN */
+#lock{
+    position:fixed;
+    inset:0;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    z-index:9999;
+    color:white;
+    text-align:center;
+    font-size:22px;
+}
+
+/* MUSIC BUTTON */
+#musicBtn{
+    position:fixed;
+    bottom:15px;
+    right:15px;
+    z-index:1000;
+    background:#ff4081;
+    color:white;
+    border:none;
+    padding:10px 15px;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.overlay{
+    background:rgba(0,0,0,0.35);
+    backdrop-filter:blur(4px);
+    min-height:100vh;
+    padding:20px;
+}
+
+.card{
+    background:rgba(255,255,255,0.95);
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 20px 40px rgba(0,0,0,0.3);
+    max-width:650px;
+    margin:30px auto;
+    display:none;
+    animation:fadeIn 0.4s ease;
+}
+
+.active{display:block;}
+
+.leely{
+    font-family:'Pacifico',cursive;
+    color:#ff4081;
+}
+
+button{
+    padding:12px 22px;
+    margin:10px;
+    border-radius:30px;
+    border:none;
+    cursor:pointer;
+    font-weight:600;
+}
+
+.yes{
+    background:linear-gradient(135deg,#ff4081,#ff7eb3);
+    color:white;
+}
+
+.no{
+    background:#ccc;
+    position:relative;
+}
+
+.back{
+    background:#777;
+    color:white;
+}
+
+input[type=text]{
+    padding:10px;
+    width:85%;
+    margin-top:15px;
+    border-radius:12px;
+    border:1px solid #ddd;
+}
+
+.time-options,.box-options{
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    justify-content:center;
+    margin-top:20px;
+}
+
+.time-box,.box{
+    width:150px;
+    border-radius:18px;
+    border:2px solid #ff4081;
+    cursor:pointer;
+    transition:0.3s;
+    background:white;
+    text-align:center;
+    padding:10px;
+}
+
+.box img{
+    width:100%;
+    height:120px;
+    object-fit:cover;
+    border-radius:10px;
+}
+
+.time-box:hover,.box:hover{
+    transform:scale(1.05);
+    box-shadow:0 15px 25px rgba(255,64,129,0.3);
+}
+
+.selected{
+    background:#ff4081;
+    color:white;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:scale(0.95);}
+    to{opacity:1; transform:scale(1);}
+}
+
+/* Hearts */
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:20px;
+    animation:floatUp 6s linear infinite;
+}
+@keyframes floatUp{
+    to{transform:translateY(-110vh);opacity:0;}
+}
+
+/* Fireworks */
+.spark{
+    position:fixed;
+    width:6px;
+    height:6px;
+    border-radius:50%;
+    pointer-events:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOCK SCREEN -->
+<div id="lock">
+    🔒 A Special Surprise For Leely 💖<br><br>
+    <button onclick="unlock()" class="yes">Unlock</button>
+</div>
+
+<!-- MUSIC -->
+<audio id="bgMusic" loop>
+    <source src="love-song.mp3" type="audio/mpeg">
+</audio>
+<button id="musicBtn" onclick="toggleMusic()">🎵 Music</button>
+
+<div class="overlay">
+
+<!-- PAGE 1 -->
+<div class="card active" id="p1">
+    <h1>Hi <span class="leely">Leely</span> 💖</h1>
+    <p>Will you be my Valentine on Saturday, 14 February 2026?</p>
+    <button class="yes" onclick="yesClick()">YES 😍</button>
+    <button class="no" id="noBtn">NO 😈</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="card" id="p2">
+    <h1>Choose Our Date Time ⏰</h1>
+    <p>Saturday, 14 February 2026:</p>
+
+    <div class="time-options">
+        <div class="time-box" onclick="selectTime(this,'9:00 AM')">
+            🌅<br><strong>9:00 AM</strong><br>
+            <small>Morning Sunshine</small>
+        </div>
+
+        <div class="time-box" onclick="selectTime(this,'10:00 AM')">
+            ☀️<br><strong>10:00 AM</strong><br>
+            <small>Sweet Mid-Morning</small>
+        </div>
+
+        <div class="time-box" onclick="selectTime(this,'11:00 AM')">
+            🌤️<br><strong>11:00 AM</strong><br>
+            <small>Almost Lunch Date</small>
+        </div>
+    </div>
+
+    <button class="yes" onclick="validateTime()">Next</button>
+    <button class="back" onclick="goBack()">⬅ Back</button>
+</div>
+
+
+<!-- PAGE 3 FOOD -->
+<div class="card" id="p3">
+    <h1>Food Choice 🍽️</h1>
+    <p>You Can Choose Multiple Options:</p>
+    <div class="box-options">
+        <div class="box" onclick="toggleFood(this,'Pizza')">
+            <img src="pizza.jpg">
+            <div>Pizza</div>
+        </div>
+        <div class="box" onclick="toggleFood(this,'BBQTown')">
+            <img src="bbqtown.jpg">
+            <div>BBQTown</div>
+        </div>
+        <div class="box" onclick="toggleFood(this,'Sushi')">
+            <img src="sushi.jpg">
+            <div>Sushi</div>
+        </div>
+        <div class="box" onclick="toggleFood(this,'Ramen')">
+            <img src="ramen.jpg">
+            <div>Ramen</div>
+        </div>
+        <div class="box" onclick="toggleFood(this,'Ice Cream')">
+            <img src="icecream.jpg">
+            <div>Ice Cream</div>
+        </div>
+        <div class="box" onclick="toggleFood(this,'Mcdonald')">
+            <img src="mcdonald.jpg">
+            <div>Mcdonald</div>
+        </div>
+    </div>
+
+    <input type="text" id="otherFood" placeholder="Other Food Suggestions">
+    <button class="yes" onclick="validateFood()">Next 💖</button>
+    <button class="back" onclick="goBack()">⬅ Back</button>
+</div>
+
+<!-- PAGE 4 ACTIVITIES -->
+<div class="card" id="p4">
+    <h1>Activities 🎡</h1>
+    <p>You Can Choose Multiple Options:</p>
+    <div class="box-options">
+        <div class="box" onclick="toggleActivity(this,'Cinema')">
+            <img src="cinema.jpg">
+            <div>Cinema </div>
+        </div>
+        <div class="box" onclick="toggleActivity(this,'Karaoke')">
+            <img src="karaoke.jpg">
+            <div>Karaoke </div>
+        </div>
+        <div class="box" onclick="toggleActivity(this,'Bowling')">
+            <img src="bowling.jpg">
+            <div>Bowling </div>
+        </div>
+        <div class="box" onclick="toggleActivity(this,'Aquaria')">
+            <img src="aquaria.jpg">
+            <div>Aquaria </div>
+        </div>
+        <div class="box" onclick="toggleActivity(this,'Snooker')">
+            <img src="snooker.jpg">
+            <div>Snooker </div>
+        </div>
+        <div class="box" onclick="toggleActivity(this,'Zoo')">
+            <img src="zoo.jpg">
+            <div>Zoo </div>
+        </div>
+        <div class="box" onclick="toggleActivity(this,'artmuseum')">
+            <img src="artmuseum.jpg">
+            <div>Artmuseum </div>
+        </div>
+    </div>
+
+    <input type="text" id="otherActivity" placeholder="Other Activity Suggestions">
+    <button class="yes" onclick="validateActivity()">Next 💖</button>
+    <button class="back" onclick="goBack()">⬅ Back</button>
+</div>
+
+<!-- PAGE 5 OUTFIT -->
+<div class="card" id="p5">
+    <h1>Outfit Choice 👗</h1>
+    <p>Choose Only One:</p>
+    <div class="box-options">
+        <div class="box" onclick="selectOutfit(this,'Black')"><img src="black.jpg"><div>Black</div></div>
+        <div class="box" onclick="selectOutfit(this,'White')"><img src="white.jpg"><div>White</div></div>
+        <div class="box" onclick="selectOutfit(this,'Blue')"><img src="blue.jpg"><div>Blue</div></div>
+        <div class="box" onclick="selectOutfit(this,'Green')"><img src="green.jpg"><div>Green</div></div>
+    </div>
+    <input type="text" id="otherOutfit" placeholder="Other Color Suggestions">
+    <button class="yes" onclick="validateOutfit()">Finish 💖</button>
+    <button class="back" onclick="goBack()">⬅ Back</button>
+</div>
+
+<!-- PAGE 6 -->
+<div class="card" id="p6">
+    <h1>Our Valentine Plan 💌</h1>
+    <p id="summary"></p>
+    <button class="yes" onclick="makePDF()">Download Invitation 💖</button>
+    <button class="back" onclick="goBack()">⬅ Back</button>
+</div>
+
+</div>
+
+<script>
+let currentPage=1;
+let saveData={time:'',food:[],activity:[],outfit:''};
+
+/* Unlock */
+function unlock(){
+    document.getElementById("lock").style.display="none";
+    document.getElementById("bgMusic").play().catch(()=>{});
+}
+
+/* Music toggle */
+function toggleMusic(){
+    let music=document.getElementById("bgMusic");
+    music.paused?music.play():music.pause();
+}
+
+/* Navigation */
+function go(p){
+    currentPage=p;
+    document.querySelectorAll(".card").forEach(c=>c.classList.remove("active"));
+    document.getElementById("p"+p).classList.add("active");
+}
+function goBack(){ if(currentPage>1) go(currentPage-1); }
+
+/* YES click */
+function yesClick(){
+    fireworks(innerWidth/2,innerHeight/2);
+    setTimeout(()=>go(2),600);
+}
+
+/* Running NO */
+document.getElementById("noBtn").addEventListener("mouseover",function(){
+    this.style.position="absolute";
+    this.style.left=Math.random()*300+"px";
+    this.style.top=Math.random()*200+"px";
+});
+
+/* Hearts */
+setInterval(()=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💖";
+    h.style.left=Math.random()*100+"vw";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+},500);
+
+/* Fireworks */
+function fireworks(x,y){
+    for(let i=0;i<30;i++){
+        let s=document.createElement("div");
+        s.className="spark";
+        s.style.background=`hsl(${Math.random()*360},100%,60%)`;
+        s.style.left=x+"px";
+        s.style.top=y+"px";
+        document.body.appendChild(s);
+        let angle=Math.random()*2*Math.PI;
+        let dist=80+Math.random()*40;
+        s.animate([{transform:"translate(0,0)",opacity:1},
+        {transform:`translate(${Math.cos(angle)*dist}px,${Math.sin(angle)*dist}px)`,opacity:0}],
+        {duration:800});
+        setTimeout(()=>s.remove(),800);
+    }
+}
+
+/* ===== SELECTION LOGIC ===== */
+
+/* TIME (single) */
+function selectTime(el,time){
+    document.querySelectorAll('.time-box').forEach(b=>b.classList.remove('selected'));
+    el.classList.add('selected');
+    saveData.time=time;
+}
+
+/* FOOD (multiple) */
+function toggleFood(el,f){
+    el.classList.toggle('selected');
+    if(saveData.food.includes(f)){
+        saveData.food = saveData.food.filter(item => item !== f);
+    }else{
+        saveData.food.push(f);
+    }
+}
+
+/* ACTIVITY (multiple) */
+function toggleActivity(el,a){
+    el.classList.toggle('selected');
+    if(saveData.activity.includes(a)){
+        saveData.activity = saveData.activity.filter(item => item !== a);
+    }else{
+        saveData.activity.push(a);
+    }
+}
+
+/* OUTFIT (single only) */
+function selectOutfit(el,o){
+    document.querySelectorAll('#p5 .box').forEach(b=>b.classList.remove('selected'));
+    el.classList.add('selected');
+    saveData.outfit=o;
+}
+
+/* ===== VALIDATIONS ===== */
+
+function validateTime(){
+    if(!saveData.time){
+        alert("Please choose a time for our romantic date 💕");
+        return;
+    }
+    go(3);
+}
+
+function validateFood(){
+    let other = document.getElementById("otherFood").value.trim();
+    if(other !== "" && !saveData.food.includes(other)){
+        saveData.food.push(other);
+    }
+
+    if(saveData.food.length === 0){
+        alert("Choose at least one delicious food 🍕💕");
+        return;
+    }
+    go(4);
+}
+
+function validateActivity(){
+    let other = document.getElementById("otherActivity").value.trim();
+    if(other !== "" && !saveData.activity.includes(other)){
+        saveData.activity.push(other);
+    }
+
+    if(saveData.activity.length === 0){
+        alert("Pick at least one fun activity 🎡💕");
+        return;
+    }
+    go(5);
+}
+
+function validateOutfit(){
+    let other = document.getElementById("otherOutfit").value.trim();
+    if(other !== ""){
+        saveData.outfit = other;
+    }
+
+    if(!saveData.outfit){
+        alert("Select your beautiful outfit color 👗💕");
+        return;
+    }
+
+    /* Romantic Summary */
+    document.getElementById("summary").innerHTML = `
+    💖 <strong>Our Special Valentine Date</strong> 💖<br><br>
+    👩‍❤️‍👨 <strong>Couple:</strong> Your Lovely Boyfriend & Leely<br><br>
+    📅 <strong>Date:</strong> Saturday, 14 February 2026<br>
+    ⏰ <strong>Time:</strong> ${saveData.time}<br><br>
+    🍽️ <strong>Food:</strong> ${saveData.food.join(", ")}<br><br>
+    🎡 <strong>Activities:</strong> ${saveData.activity.join(", ")}<br><br>
+    👗 <strong>Outfit Color:</strong> ${saveData.outfit}<br><br>
+    ✨ I can’t wait to create beautiful memories with you 💕
+    `;
+
+    go(6);
+}
+
+/* ===== BEAUTIFUL VALENTINE PDF ===== */
+
+function makePDF(){
+    const {jsPDF}=window.jspdf;
+    let doc=new jsPDF();
+
+    // Soft pink background
+    doc.setFillColor(255, 228, 236);
+    doc.rect(0,0,210,297,"F");
+
+    // Border
+    doc.setDrawColor(255,105,180);
+    doc.setLineWidth(3);
+    doc.rect(10,10,190,277);
+
+    // Title
+    doc.setFont("helvetica","bold");
+    doc.setFontSize(26);
+    doc.setTextColor(255,20,147);
+    doc.text("Valentine Invitation",105,40,null,null,"center");
+
+    doc.setFontSize(14);
+    doc.setTextColor(80,0,40);
+
+    let startY = 70;
+
+    doc.text("For My Beautiful Leely!!!",105,startY,null,null,"center");
+
+    startY += 20;
+
+    doc.setFont("helvetica","normal");
+
+    doc.text(`Date: Saturday, 14 February 2026`,20,startY);
+    startY+=12;
+    doc.text(`Time: ${saveData.time}`,20,startY);
+    startY+=12;
+    doc.text(`Food: ${saveData.food.join(", ")}`,20,startY);
+    startY+=12;
+    doc.text(`Activities: ${saveData.activity.join(", ")}`,20,startY);
+    startY+=12;
+    doc.text(`Outfit: ${saveData.outfit}`,20,startY);
+
+    startY+=30;
+
+    doc.setFont("helvetica","italic");
+    doc.setTextColor(255,20,147);
+    doc.text("“Every love story is beautiful,",105,startY,null,null,"center");
+    startY+=10;
+    doc.text("but ours is my favorite.”",105,startY,null,null,"center");
+
+    startY+=25;
+
+    doc.setFont("helvetica","bold");
+    doc.text("With Love,",105,startY,null,null,"center");
+    startY+=10;
+    doc.text("Your Lovely Boyfriend",105,startY,null,null,"center");
+
+    doc.save("Valentine_Invitation_For_Leely.pdf");
+}
+</script>
+
+</body>
+</html>
